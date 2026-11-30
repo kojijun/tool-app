@@ -187,8 +187,6 @@ const firebaseConfig = {
 };
 
 firebase.initializeApp(firebaseConfig);
-
-alert("Firebase Connected");
     
 const db = firebase.firestore();
 
@@ -210,7 +208,6 @@ const FIREBASE_MODE = true;
 const FIREBASE_PROJECT = "tool-app-a7019";
 
 console.log("Firebase Project:", FIREBASE_PROJECT);
-console.log("V4 Test OK");
     
 let tools = JSON.parse(localStorage.getItem("tools"));
 let histories =
