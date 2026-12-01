@@ -555,18 +555,26 @@ function isAdmin(){
   return user === "小島" || user === "徳";
 }
 
+let adminPasswordVerified = false;
+
 function checkAdminPassword(){
 
-  const pass =
-  prompt("管理者パスワードを入力してください");
+    if(adminPasswordVerified){
+        return true;
+    }
 
-  if(pass !== "8daityuu"){
-    alert("パスワードが違います");
-    return false;
-  }
+    const pass =
+    prompt("管理者パスワードを入力してください");
 
-  return true;
+    if(pass !== "8daityuu"){
+        alert("パスワードが違います");
+        return false;
+    }
+
+    adminPasswordVerified = true;
+    return true;
 }
+
     
 function drawHistory(){
 
