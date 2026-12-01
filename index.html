@@ -358,6 +358,15 @@ drawToolList();
 
 function minusStock(index){
 
+if(!isAdmin()){
+  alert("管理者のみ可能です");
+  return;
+}
+
+if(!checkAdminPassword()){
+  return;
+}
+
 if(tools[index].stock > 0){
 tools[index].stock--;
 }
