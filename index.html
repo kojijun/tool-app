@@ -466,6 +466,15 @@ document.getElementById("historyTool").innerHTML = html;
 
 function addHistory(){
 
+if(!isAdmin()){
+  alert("管理者のみ可能です");
+  return;
+}
+
+if(!checkAdminPassword()){
+  return;
+}
+    
 let date =
 document.getElementById("historyDate").value;
 
