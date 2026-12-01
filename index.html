@@ -446,6 +446,9 @@ document.getElementById("historyTool").value;
 let type =
 document.getElementById("historyType").value;
 
+let user =
+document.getElementById("currentUser").value;
+
 let qty =
 Number(
 document.getElementById("historyQty").value
@@ -475,6 +478,7 @@ histories.unshift({
 
 date:date,
 name:name,
+
 tool:
 tools[toolIndex].name +
 "（" +
@@ -483,6 +487,7 @@ tools[toolIndex].model +
 
 type:type,
 qty:qty
+user:user
 
 });
 
@@ -513,6 +518,8 @@ border-collapse:collapse;
 <th style="border:1px solid black;padding:8px;">工具</th>
 <th style="border:1px solid black;padding:8px;">区分</th>
 <th style="border:1px solid black;padding:8px;">数量</th>
+<th style="border:1px solid black;padding:8px;">利用者</th>
+
 </tr>
 
 `;
@@ -548,6 +555,10 @@ ${item.type}
 
 <td style="border:1px solid black;padding:8px;">
 ${item.qty}
+</td>
+
+<td style="border:1px solid black;padding:8px;">
+${item.user || ""}
 </td>
 
 </tr>
