@@ -378,6 +378,15 @@ drawTools();
 
 function deleteTool(index){
 
+if(!isAdmin()){
+  alert("管理者のみ可能です");
+  return;
+}
+
+if(!checkAdminPassword()){
+  return;
+}
+
 if(confirm("削除しますか？")){
 
 tools.splice(index,1);
