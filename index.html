@@ -263,6 +263,12 @@ if(FIREBASE_MODE){
 
 function addTool(){
 
+  if(!isAdmin()){
+    alert("工具登録は管理者のみ可能です");
+    return;
+  }
+
+    
 let name =
 document.getElementById("newName").value;
 
@@ -496,6 +502,13 @@ saveData();
 drawTools();
 drawHistory();
 
+}
+function isAdmin(){
+
+  const user =
+  document.getElementById("currentUser").value;
+
+  return user === "小島" || user === "徳";
 }
 
 function drawHistory(){
