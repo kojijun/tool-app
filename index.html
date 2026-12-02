@@ -507,13 +507,20 @@ document.getElementById("historyTool").innerHTML = html;
 
 function addHistory(){
 
-if(!isAdmin()){
-  alert("管理者のみ可能です");
-  return;
-}
+let type =
+document.getElementById("historyType").value;
 
-if(!checkAdminPassword()){
-  return;
+if(type === "追加"){
+
+    if(!isAdmin()){
+        alert("管理者のみ可能です");
+        return;
+    }
+
+    if(!checkAdminPassword()){
+        return;
+    }
+
 }
     
 let date =
