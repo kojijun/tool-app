@@ -531,6 +531,9 @@ document.getElementById("historyType").value;
 let user =
 document.getElementById("currentUser").value;
 
+let process =
+document.getElementById("historyLine").value;
+
 let qty =
 Number(
 document.getElementById("historyQty").value
@@ -569,7 +572,8 @@ tools[toolIndex].model +
 
 type:type,
 qty:qty,
-user:user
+user:user,
+process:process
 
 });
 
@@ -628,6 +632,7 @@ border-collapse:collapse;
 <th style="border:1px solid black;padding:8px;">工具</th>
 <th style="border:1px solid black;padding:8px;">区分</th>
 <th style="border:1px solid black;padding:8px;">数量</th>
+<th style="border:1px solid black;padding:8px;">使用工程</th>
 <th style="border:1px solid black;padding:8px;">利用者</th>
 
 </tr>
@@ -665,6 +670,10 @@ ${item.type}
 
 <td style="border:1px solid black;padding:8px;">
 ${item.qty}
+</td>
+
+<td style="border:1px solid black;padding:8px;">
+${item.process || ""}
 </td>
 
 <td style="border:1px solid black;padding:8px;">
