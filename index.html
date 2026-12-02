@@ -656,28 +656,42 @@ drawToolList();
 
 loadFromFirebase();
 
-async function loadFromFirebase(){
+function loadFromFirebase(){
 
-  const doc =
-    await db.collection("data")
-            .doc("shared")
-            .get();
+    if(!FIREBASE_MODE) return;
 
-  const data = doc.data();
+    db.collection("data")
+      .doc("shared")
+      .onSnapshot((doc)=>{
 
-  if(data){
+        if(!doc.exists) return;
 
-    tools = data.tools || [];
-    histories = data.histories || [];
+        const data = doc.data();
 
-    drawTools();
-    drawHistory();
-    drawToolList();
-    updateToolSelect();
+        tools = data.tools || [];
+        histories = data.histories || [];
 
-  }
+        localStorage.setItem(
+            "tools",
+            JSON.stringify(tools)
+        );
 
-}    
+        localStorage.setItem(
+            "histories",
+            JSON.stringify(histories)
+        );
+
+        drawTools();
+        drawHistory();
+        drawToolList();
+        updateToolSelect();
+
+    }, (error)=>{
+        console.error("同期エラー:", error);
+        alert("データ同期に失敗しました");
+    });
+}
+
     
 function drawToolList(){
 
