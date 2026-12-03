@@ -358,6 +358,9 @@ return;
 }
 
 tools.push({
+
+id:id,
+
 name:name,
 model:model,
 stock:Number(stock),
@@ -883,10 +886,7 @@ function editTool(index){
     tool.model = newModel;
     tool.stock = Number(newStock);
 
-    localStorage.setItem(
-        "tools",
-        JSON.stringify(tools)
-    );
+   saveData();
 
     drawToolList();
     updateToolSelect();
