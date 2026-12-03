@@ -837,6 +837,52 @@ html += "</table>";
 document.getElementById("toolListView").innerHTML = html;
 
 }
+function editTool(index){
+
+    let tool = tools[index];
+
+    let newId =
+    prompt("IDを入力してください", tool.id || "");
+
+    if(newId === null){
+        return;
+    }
+
+    let newName =
+    prompt("品名を入力してください", tool.name);
+
+    if(newName === null){
+        return;
+    }
+
+    let newModel =
+    prompt("型式を入力してください", tool.model);
+
+    if(newModel === null){
+        return;
+    }
+
+    let newStock =
+    prompt("在庫を入力してください", tool.stock);
+
+    if(newStock === null){
+        return;
+    }
+
+    tool.id = newId;
+    tool.name = newName;
+    tool.model = newModel;
+    tool.stock = Number(newStock);
+
+    localStorage.setItem(
+        "tools",
+        JSON.stringify(tools)
+    );
+
+    drawToolList();
+    updateToolSelect();
+}
+
 </script>
 
 </body>
