@@ -839,6 +839,15 @@ document.getElementById("toolListView").innerHTML = html;
 }
 function editTool(index){
 
+    if(!isAdmin()){
+        alert("管理者のみ可能です");
+        return;
+    }
+
+    if(!checkAdminPassword()){
+        return;
+    }
+
     let tool = tools[index];
 
     let newId =
