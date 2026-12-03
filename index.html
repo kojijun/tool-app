@@ -81,6 +81,7 @@ button{
 </button>
 
 <h3>工具追加</h3>
+<input type="text" id="newId" placeholder="ID（例:D001）">
 
 <input type="text" id="newName" placeholder="品名">
 
@@ -308,6 +309,9 @@ if(pass !== "8daityuu"){
   return;
 }
     
+let id =
+document.getElementById("newId").value;
+
 let name =
 document.getElementById("newName").value;
 
@@ -317,7 +321,7 @@ document.getElementById("newModel").value;
 let stock =
 document.getElementById("newStock").value;
 
-if(name==="" || model==="" || stock===""){
+if(id==="" || name==="" || model==="" || stock===""){
 alert("全て入力してください");
 return;
 }
@@ -332,6 +336,8 @@ let reader = new FileReader();
 reader.onload = function(e){
 
 tools.push({
+
+id:id,
 name:name,
 model:model,
 stock:Number(stock),
@@ -795,6 +801,10 @@ style="width:80px;height:80px;object-fit:cover;">`
 "画像なし"
 }
 
+</td>
+
+<td style="border:1px solid black;padding:8px;">
+${tool.id || ""}
 </td>
 
 <td style="border:1px solid black;padding:8px;">
