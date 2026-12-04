@@ -804,11 +804,13 @@ else if(tool.stock <= 5){
 }
 
 if(
-!tool.name.toLowerCase().includes(keyword)
-&&
-!tool.model.toLowerCase().includes(keyword)
+ !tool.name.toLowerCase().includes(keyword)
+ &&
+ !tool.model.toLowerCase().includes(keyword)
+ &&
+ !(tool.id || "").toLowerCase().includes(keyword)
 ){
-return;
+    return;
 }
 
 html += `
@@ -934,10 +936,12 @@ updateEditToolSelect();
 
         option.value = index;
 
-        option.textContent =
-        (tool.id || "IDなし")
-        + " - "
-        + tool.name;
+option.textContent =
+(tool.id || "IDなし")
++ " - "
++ tool.name
++ " - "
++ tool.model;
 
         select.appendChild(option);
 
