@@ -348,6 +348,7 @@ saveData();
 drawTools();
 drawToolList();
 updateToolSelect();
+updateEditToolSelect();
 
 };
 
@@ -377,6 +378,7 @@ document.getElementById("newImage").value="";
 drawTools();
 drawToolList();
 updateToolSelect();
+updateEditToolSelect();
 }
 
 function plusStock(index){
@@ -889,7 +891,39 @@ function editTool(index){
    saveData();
 
     drawToolList();
-    updateToolSelect();
+updateToolSelect();
+updateEditToolSelect();
+}
+
+    function updateEditToolSelect(){
+
+    let select =
+    document.getElementById(
+        "editToolSelect"
+    );
+
+    if(!select){
+        return;
+    }
+
+    select.innerHTML = "";
+
+    tools.forEach((tool,index)=>{
+
+        let option =
+        document.createElement("option");
+
+        option.value = index;
+
+        option.textContent =
+        (tool.id || "IDなし")
+        + " - "
+        + tool.name;
+
+        select.appendChild(option);
+
+    });
+
 }
 
 </script>
