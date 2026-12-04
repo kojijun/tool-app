@@ -947,6 +947,29 @@ updateEditToolSelect();
 
 function editSelectedTool(){
 
+function deleteSelectedTool(){
+
+    let index =
+    document.getElementById(
+        "editToolSelect"
+    ).value;
+
+    if(!confirm("削除しますか？")){
+        return;
+    }
+
+    tools.splice(Number(index),1);
+
+    saveData();
+
+    drawTools();
+    drawToolList();
+    updateToolSelect();
+    updateEditToolSelect();
+
+}
+
+    
     let index =
     document.getElementById(
         "editToolSelect"
