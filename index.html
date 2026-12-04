@@ -947,6 +947,15 @@ updateEditToolSelect();
 
 function editSelectedTool(){
 
+    let index =
+    document.getElementById(
+        "editToolSelect"
+    ).value;
+
+    editTool(Number(index));
+
+}
+
 function deleteSelectedTool(){
 
     let index =
