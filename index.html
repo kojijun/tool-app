@@ -471,15 +471,7 @@ document.getElementById("search")
 .toLowerCase();
 
 let html="";
-
-tools.sort((a, b) =>
-  (a.id || "").localeCompare(
-    b.id || "",
-    undefined,
-    { numeric: true }
-  )
-);
-    
+   
 tools.forEach((tool,index)=>{
 
 if(
