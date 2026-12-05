@@ -472,6 +472,14 @@ document.getElementById("search")
 
 let html="";
 
+tools.sort((a, b) =>
+  (a.id || "").localeCompare(
+    b.id || "",
+    undefined,
+    { numeric: true }
+  )
+);
+    
 tools.forEach((tool,index)=>{
 
 if(
@@ -523,7 +531,7 @@ function updateToolSelect(){
 
 let html = "";
 
-tools.forEach((tool,index)=>{
+((tool,index)=>{
 
 html += `
 <option value="${index}">
@@ -793,7 +801,7 @@ border-collapse:collapse;
 </tr>
 `;
 
-tools.forEach(tool=>{
+(tool=>{
 
 let bgColor = "";
 
@@ -924,7 +932,7 @@ updateEditToolSelect();
 
     select.innerHTML = "";
 
-    tools.forEach((tool,index)=>{
+    ((tool,index)=>{
 
         let option =
         document.createElement("option");
