@@ -523,7 +523,7 @@ tools.forEach((tool,index)=>{
 
 html += `
 <option value="${index}">
-${tool.name}（${tool.model}）
+${tool.id || "IDなし"} - ${tool.name} (${tool.model})
 </option>
 `;
 
