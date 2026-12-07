@@ -465,8 +465,6 @@ drawTools();
 
 function drawTools(){
    
-    console.log("drawTools start");
-
     let keyword =
 document.getElementById("search")
 .value
@@ -476,8 +474,6 @@ let html="";
    
 tools.forEach((tool,index)=>{
  
-    console.log(tool);
-
 if(false){
     return;
 }
@@ -509,17 +505,10 @@ margin:10px;
 </div>
 
 `;
-
-console.log("forEach end");
-    
+   
 });
-
-console.log(html);    
-    
+   
 document.getElementById("toolList").innerHTML = html;
-
-console.log(html);
-console.log(document.getElementById("toolList"));
     
 }
 
